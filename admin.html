@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICVS WebControl</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="adm-header">
+    <div>
+      <h1>ICVS WebControl</h1>
+      <small id="adminUserLabel">Panel móvil · Iglesia Visión Salvadora</small>
+    </div>
+    <div class="row">
+      <a class="adm-link" href="index.html">Ver web</a>
+      <button class="adm-link" id="btnLogout" type="button" style="display:none;border:0;cursor:pointer">Salir</button>
+    </div>
+  </header>
+
+  <!-- Pantalla de inicio de sesión -->
+  <section class="adm-main" id="loginScreen">
+    <form class="adm-card" id="formLogin">
+      <h2 class="card-title">Iniciar sesión · ICVS WebControl</h2>
+      <label>Correo electrónico
+        <input type="email" name="email" required autocomplete="username" placeholder="admin@iglesia.org">
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button class="btn-save" type="submit">Entrar al panel</button>
+      <small id="loginError" style="color:#ff9e98;min-height:18px"></small>
+    </form>
+  </section>
+
+  <!-- App Web protegida -->
+  <div id="adminApp" style="display:none">
+    <nav class="adm-tabs" role="tablist" aria-label="Secciones del panel">
+      <button class="adm-tab is-active" data-panel="transmisiones" type="button">Transmisiones</button>
+      <button class="adm-tab" data-panel="anuncios" type="button">Anuncios</button>
+      <button class="adm-tab" data-panel="ensenanzas" type="button">Enseñanzas</button>
+      <button class="adm-tab" data-panel="administrar" type="button">Administrar</button>
+    </nav>
+
+    <main class="adm-main">
+      <!-- TRANSMISIONES -->
+      <section class="adm-panel is-active" id="panel-transmisiones">
+        <form class="adm-card" id="formTransmision">
+          <h2 class="card-title" id="tituloFormTransmision">Nueva transmisión</h2>
+          <input type="hidden" name="id">
+          <label>Plataforma
+            <select name="plataforma">
+              <option value="facebook">Facebook</option>
+              <option value="instagram">Instagram</option>
+              <option value="youtube">YouTube</option>
+              <option value="tiktok">TikTok</option>
+            </select>
+          </label>
+          <label>Etiqueta <input name="etiqueta" placeholder="Ej. Domingo 9:00 a. m."></label>
+          <label>Título <input name="titulo" required placeholder="Culto de Celebración"></label>
+          <label>Miniatura (ruta o URL) <input name="miniatura" placeholder="circ.jpg"></label>
+          <label>Enlace <input name="url" required placeholder="https://..."></label>
+          <label class="chk">
+            <input type="checkbox" name="enVivo">
+            <span>Marcar como EN VIVO</span>
+          </label>
+          <div class="row">
+            <button class="btn-save" type="submit">Guardar transmisión</button>
+            <button class="btn-clear" type="reset">Limpiar</button>
+          </div>
+        </form>
+        <div class="adm-list" id="listaTransmisiones"></div>
+      </section>
+
+      <!-- ANUNCIOS -->
+      <section class="adm-panel" id="panel-anuncios">
+        <form class="adm-card" id="formAnuncio">
+          <h2 class="card-title" id="tituloFormAnuncio">Nuevo anuncio</h2>
+          <input type="hidden" name="id">
+          <label>Texto arriba del título <input name="etiqueta" placeholder="Ej. Domingo · 9:00 a. m."></label>
+          <label>Título <input name="titulo" required placeholder="Título del anuncio"></label>
+          <label>Descripción <textarea name="descripcion" rows="3" required></textarea></label>
+          <label>Fotos (separadas por coma, opcional) <input name="imagenes" placeholder="foto1.jpg, foto2.jpg"></label>
+          <label>Tipo de botón
+            <select name="tipoEnlace">
+              <option value="whatsapp">WhatsApp con mensaje personalizado</option>
+              <option value="url">Enlace directo / sección</option>
+            </select>
+          </label>
+          <label>Mensaje de WhatsApp <textarea name="mensajeWhatsapp" rows="2" placeholder="Hola, deseo información sobre..."></textarea></label>
+          <label>Enlace (si elegiste enlace directo) <input name="enlace" placeholder="#oracion"></label>
+          <label>Texto del botón <input name="textoEnlace" placeholder="Enviar petición"></label>
+          <div class="row">
+            <button class="btn-save" type="submit">Guardar anuncio</button>
+            <button class="btn-clear" type="reset">Limpiar</button>
+          </div>
+        </form>
+        <div class="adm-list" id="listaAnuncios"></div>
+      </section>
+
+      <!-- ENSEÑANZAS -->
+      <section class="adm-panel" id="panel-ensenanzas">
+        <form class="adm-card" id="formEnsenanza">
+          <h2 class="card-title" id="tituloFormEnsenanza">Nueva enseñanza</h2>
+          <input type="hidden" name="id">
+          <label>Etiqueta <input name="etiqueta" placeholder="Ej. Serie · Fe"></label>
+          <label>Título <input name="titulo" required placeholder="Título de la enseñanza"></label>
+          <label>Descripción <textarea name="descripcion" rows="2"></textarea></label>
+          <label>Enlace o ID de YouTube <input name="youtubeUrl" required placeholder="https://youtu.be/..."></label>
+          <div class="row">
+            <button class="btn-save" type="submit">Guardar enseñanza</button>
+            <button class="btn-clear" type="reset">Limpiar</button>
+          </div>
+        </form>
+        <div class="adm-list" id="listaEnsenanzas"></div>
+      </section>
+
+      <!-- ADMINISTRAR TODO -->
+      <section class="adm-panel" id="panel-administrar">
+        <div class="adm-card">
+          <div class="adm-toolbar">
+            <div>
+              <h2 class="card-title">Centro de administración</h2>
+              <small id="adminStats">Cargando registros...</small>
+            </div>
+            <button class="btn-clear" type="button" id="btnRefrescarTodo">Actualizar</button>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filtrar registros">
+            <button class="filter-btn is-active" data-filter="todos" type="button">Todos</button>
+            <button class="filter-btn" data-filter="transmisiones" type="button">Transmisiones</button>
+            <button class="filter-btn" data-filter="anuncios" type="button">Anuncios</button>
+            <button class="filter-btn" data-filter="ensenanzas" type="button">Enseñanzas</button>
+          </div>
+        </div>
+        <div class="adm-list" id="listaAdministrar"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
